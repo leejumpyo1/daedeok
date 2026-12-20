@@ -24,15 +24,16 @@ button{cursor:pointer}
 <body>
 
 <style>
-header{background:var(--redbg);color:#fff;padding:18px 0 0}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{background:var(--redbg);color:#fff;padding:12px 0 0}
+header .wrap{position:relative}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 h1{margin:0;font-size:clamp(24px,6vw,34px);line-height:1.1;font-weight:900}
 .sub{opacity:.85;font-size:14px;margin-top:4px}
-.hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.adm{border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-weight:700;font-size:14px}
+.hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.adm{border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:99px;padding:3px 12px;min-height:30px;font-weight:700;font-size:12px}
 nav[hidden]{display:none}
-.lang{display:flex;background:rgba(255,255,255,.15);border-radius:99px;padding:3px;flex:none}
-.lang button{border:0;background:none;color:#fff;padding:8px 14px;border-radius:99px;min-height:40px;font-weight:700}
+.lang{display:flex;background:rgba(255,255,255,.15);border-radius:99px;padding:2px;z-index:2}
+.lang button{border:0;background:none;color:#fff;padding:4px 11px;border-radius:99px;min-height:32px;font-weight:700;font-size:13px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--red)}
 nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
 nav button{flex:1 0 auto;white-space:nowrap;border:0;background:none;color:#fff;opacity:.75;padding:12px 10px 14px;font-weight:700;border-bottom:4px solid transparent;min-height:48px}
@@ -48,11 +49,11 @@ nav button[aria-selected=true]{opacity:1;border-color:var(--gold)}
         <div class="sub" data-i="subtitle">출석 · 통계 · 주보</div>
       </div>
       <div class="hdr-r">
-      <button id="adminBtn" class="adm" type="button">관리자</button>
       <div class="lang" role="group" aria-label="Language">
         <button id="lk" aria-pressed="true">한국어</button>
         <button id="lz" aria-pressed="false">中文</button>
       </div>
+      <button id="adminBtn" class="adm" type="button">관리자</button>
       </div>
     </div>
     <nav role="tablist">
