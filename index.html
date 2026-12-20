@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>열방 1부</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23b8282b%22/%3E%3Cpath d=%22M28 52l15 15 30-34%22 stroke=%22white%22 stroke-width=%2212%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%233182f6%22/%3E%3Cpath d=%22M28 52l15 15 30-34%22 stroke=%22white%22 stroke-width=%2212%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -311,6 +312,59 @@ input{width:100%}input[type=file]{width:auto;max-width:100%}.bar label.f{flex:1 
     <div class="acts2"><button type="button" class="iconbtn" id="pDel">삭제</button><span style="display:flex;gap:8px"><button type="button" class="btn ghost" id="pCancel" data-i="pwCancel">취소</button><button class="btn" data-i="save">저장</button></span></div>
   </form>
 </div>
+<style id="toss">
+/* 토스 느낌: 밝은 회색 바탕, 흰 카드, 파란 포인트 */
+:root{--bg:light-dark(#f2f4f6,#101013);--card:light-dark(#fff,#1d1d22);--ink:light-dark(#191f28,#ececef);--mute:light-dark(#8b95a1,#8d8d96);--line:light-dark(#e5e8eb,#2c2c34);--red:light-dark(#3182f6,#4b96ff);--redbg:light-dark(#3182f6,#2b6fd6);--jade:light-dark(#3182f6,#4b96ff);--jadebg:light-dark(#e8f3ff,#18263d);--sub:light-dark(#4e5968,#b0b0b8);--gold:#3182f6}
+body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans SC",system-ui,sans-serif;letter-spacing:-.01em}
+body.zh{font-family:"Pretendard Variable",Pretendard,"Noto Sans SC","Noto Sans KR",system-ui,sans-serif}
+:focus-visible{outline:3px solid light-dark(#90c2ff,#3b6db3)}
+header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+h1{font-weight:800;font-size:clamp(22px,5.5vw,28px)}
+.sub{color:var(--mute);opacity:1;font-size:13px}
+.adm{border:0;background:var(--bg);color:var(--sub)}
+.adm.on{background:var(--red);color:#fff}
+.lang{background:var(--bg)}
+.lang button{color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+nav{margin-top:12px}
+nav button{color:var(--mute);opacity:1;font-weight:600;border-bottom-width:2px;padding:10px 8px 12px}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.bar,.quick,.addform,.up,.dform,.seg,.bars,.kpi,.roll .grp,.list,.bul li,.empty{border:0!important;border-radius:20px!important;box-shadow:none}
+input[type=date],input[type=text],input[type=search],input[type=password],select{border:0;background:light-dark(#f2f4f6,#2a2a31);border-radius:12px}
+.card-in input,#stuSearch{background:var(--card)}
+#stuSearch{border:0}
+label.f input,label.f select{color:var(--ink)}
+.btn{background:var(--red);border-radius:14px;font-weight:600}
+.btn.ghost{background:light-dark(#e8f3ff,#1f2a3d);color:var(--red);border:0}
+.iconbtn{border:0;background:light-dark(#f2f4f6,#2a2a31);color:var(--sub);border-radius:10px}
+.iconbtn.danger{background:light-dark(#ffeeee,#3a1d1f);color:#f04452;border:0}
+.count b{color:var(--ink);font-weight:800}
+.roll button{background:var(--card);border:0;border-radius:12px;padding:8px 6px}
+.roll button:hover{background:var(--bg)}
+.roll .dot{border:2px solid light-dark(#d1d6db,#3a3a44)}
+.roll button[aria-pressed=true]{background:var(--jadebg)}
+.roll button[aria-pressed=true] .dot{background:var(--red);border-color:var(--red)}
+.roll .grp{padding:12px 10px}
+.gn{background:light-dark(#e8f3ff,#1f2a3d);color:var(--red)}
+.gl{font-weight:700}
+.list li{border-top:1px solid light-dark(#f2f4f6,#26262d)}
+.list li.lh{background:var(--card);padding-top:14px}
+.seg button{border:0;background:light-dark(#f2f4f6,#2a2a31);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.kpi b{font-weight:800}
+.kpi:first-child b{color:var(--red)}
+.br .tr{background:light-dark(#f2f4f6,#2a2a31)}
+.br.low .fl{background:#f04452}
+.warn{background:light-dark(#fff8e6,#33290f);border:0;border-radius:20px}
+.warn b{color:light-dark(#b25e00,#ffbb55)}
+.duty{background:var(--red);border-radius:20px}
+.duty dl div,.duty .next li{background:rgba(255,255,255,.16)}
+.bul a.btn{border:0}
+.dlg form{border-radius:24px}
+.srow:hover{background:var(--bg)}
+#status.err{color:#f04452}
+.gsel{background:light-dark(#f2f4f6,#2a2a31)!important;border:0!important}
+</style>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
