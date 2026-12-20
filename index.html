@@ -202,6 +202,38 @@ input{width:100%}input[type=file]{width:auto;max-width:100%}.bar label.f{flex:1 
 #bulMsg{font-size:14px;color:var(--mute)}
 </style>
 <section id="bul" class="wrap">
+<style>
+.duty{background:var(--redbg);color:#fff;border-radius:18px;padding:16px;margin:8px 0 20px}
+.duty h2{margin:0 0 2px;font-size:18px;color:#fff}
+.duty .when{font-size:14px;opacity:.85;margin-bottom:12px}
+.duty dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.duty dl div{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+.duty dt{font-size:13px;opacity:.85}
+.duty dd{margin:2px 0 0;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.duty .next{margin-top:10px;font-size:14px;opacity:.9;overflow-wrap:anywhere}
+@media(max-width:420px){.duty dl{grid-template-columns:minmax(0,1fr)}.duty dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}}
+.dform{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;margin:0 0 20px}
+.dform h3{margin:0;font-size:17px}
+.dform .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.dform .three{grid-template-columns:minmax(0,1fr)}}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.sched li button{width:100%;text-align:start;background:none;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px}
+.sched li button b{font-weight:700}
+.sched li button span{color:var(--mute);overflow-wrap:anywhere}
+</style>
+<div class="duty" id="dutyBox"></div>
+<form class="dform" id="dutyForm" hidden>
+  <h3 data-i="dutyEdit">주일 섬김 정하기</h3>
+  <label class="f"><span data-i="dutyDate">주일 날짜</span><input type="date" id="dutyDate"></label>
+  <div class="three">
+    <label class="f"><span data-i="dPrayer">기도</span><input type="text" id="dPrayer" list="stuNames" autocomplete="off"></label>
+    <label class="f"><span data-i="dReading">성경 봉독</span><input type="text" id="dReading" list="stuNames" autocomplete="off"></label>
+    <label class="f"><span data-i="dOffering">헌금</span><input type="text" id="dOffering" list="stuNames" autocomplete="off"></label>
+  </div>
+  <button class="btn" data-i="save">저장</button>
+  <ul class="sched" id="sched"></ul>
+  <datalist id="stuNames"></datalist>
+</form>
   <form class="up" id="bulForm">
     <input type="file" id="bulFile" accept="application/pdf,image/*" required>
     <label class="f"><span data-i="bulDateL">날짜</span><input type="date" id="bulDate"></label>

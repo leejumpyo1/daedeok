@@ -3,13 +3,13 @@
 중국인 유학생부 출석 체크 앱 (한국어 / 中文).
 
 - **화면**: GitHub Pages 의 정적 페이지 (`index.html`, `app.js`, `config.js`)
-- **데이터**: 구글 시트 "열방 1부 출석 데이터" (탭: students, meetings, attendance, bulletins)
+- **데이터**: 구글 시트 "열방 1부 출석 데이터" (탭: students, meetings, attendance, bulletins, duties)
 - **서버**: 그 시트에 붙은 Google Apps Script (`apps-script/Code.gs`)
 - **주보 파일**: 구글 드라이브 "열방 1부 주보" 폴더
 
 ## 권한
-- 누구나: 주보 보기
-- 관리자(비밀번호): 출석 체크, 명단, 통계, 주보 올리기·삭제
+- 누구나: 주보, 이번 주일 섬김(기도·성경 봉독·헌금) 보기
+- 관리자(비밀번호): 출석 체크, 명단, 통계, 주보 올리기·삭제, 주일 섬김 정하기
   - 비밀번호는 `Code.gs` 의 `ADMIN_PASSWORD` 에만 있고, 페이지 코드에는 없습니다.
 
 ## 설치

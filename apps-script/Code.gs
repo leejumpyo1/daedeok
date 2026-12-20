@@ -21,6 +21,7 @@ const SHEETS = {
   meetings:   ['date'],
   attendance: ['date', 'sid', 'at'],
   bulletins:  ['id', 'date', 'fileId', 'type', 'file', 'at'],
+  duties:     ['date', 'prayer', 'reading', 'offering'],
 };
 
 function doGet(e) {
@@ -58,7 +59,7 @@ function route_(req) {
   const a = req.action;
 
   // ---- 누구나 ----
-  if (a === 'bulletins') return { bulletins: rows_('bulletins') };
+  if (a === 'bulletins') return { bulletins: rows_('bulletins'), duties: rows_('duties') };
   if (a === 'file') return file_(req.id);
   if (a === 'login') return { admin: isAdmin_(req) };
 
@@ -70,6 +71,7 @@ function route_(req) {
       meetings: rows_('meetings').map(m => m.date),
       attendance: rows_('attendance'),
       bulletins: rows_('bulletins'),
+      duties: rows_('duties'),
     };
   }
   return withLock_(() => {
@@ -83,6 +85,7 @@ function route_(req) {
         return {};
       case 'upload':        return upload_(req);
       case 'deleteBulletin':return deleteBulletin_(req.id);
+      case 'setDuty':       return setDuty_(req.duty);
     }
     throw new Error('unknown action');
   });
@@ -179,6 +182,14 @@ function deleteBulletin_(id) {
   const b = rows_('bulletins').find(r => r.id === id);
   if (b && b.fileId) { try { DriveApp.getFileById(b.fileId).setTrashed(true); } catch (e) {} }
   deleteWhere_('bulletins', r => r.id === id);
+  return {};
+}
+
+function setDuty_(d) {
+  if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || '')) throw new Error('bad date');
+  const rec = { date: d.date, prayer: String(d.prayer || '').trim(), reading: String(d.reading || '').trim(), offering: String(d.offering || '').trim() };
+  deleteWhere_('duties', r => r.date === rec.date);
+  if (rec.prayer || rec.reading || rec.offering) append_('duties', rec);
   return {};
 }
 
