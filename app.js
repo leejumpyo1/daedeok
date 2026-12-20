@@ -165,7 +165,7 @@ function fillDutyForm(){const d=S.duty.get($("dutyDate").value)||{};$("dPrayer")
 function renderDuty(){
   const cur=sunday(0),nx=sunday(1),d=S.duty.get(cur)||{},n=S.duty.get(nx);
   const cell=(k,v)=>`<div><dt>${esc(t(k))}</dt><dd>${esc(v||"–")}</dd></div>`;
-  $("dutyBox").innerHTML=`<h2>${esc(t("dutyTitle"))}</h2><div class="when">${esc(fmtDate(cur))}${S.duty.has(cur)?"":" · "+esc(t("noDuty"))}</div><dl>${cell("dPrayer",d.prayer)}${cell("dReading",d.reading)}${cell("dOffering",d.offering)}</dl>${n?`<div class="next">${esc(t("dutyNext"))} (${esc(fmtDate(nx))}): ${esc(t("dPrayer"))} ${esc(n.prayer||"–")} · ${esc(t("dReading"))} ${esc(n.reading||"–")} · ${esc(t("dOffering"))} ${esc(n.offering||"–")}</div>`:""}`;
+  $("dutyBox").innerHTML=`<h2>${esc(t("dutyTitle"))}</h2><div class="when">${esc(fmtDate(cur))}${S.duty.has(cur)?"":" · "+esc(t("noDuty"))}</div><dl>${cell("dPrayer",d.prayer)}${cell("dReading",d.reading)}${cell("dOffering",d.offering)}</dl>${n?`<div class="next"><b>${esc(t("dutyNext"))} · ${esc(fmtDate(nx))}</b><ul>${[["dPrayer",n.prayer],["dReading",n.reading],["dOffering",n.offering]].map(([k,v])=>`<li><span>${esc(t(k))}</span>${esc(v||"–")}</li>`).join("")}</ul></div>`:""}`;
   if(admin){
     $("stuNames").innerHTML=sortedStudents().map(s=>`<option value="${esc(s.name)}">`).join("");
     const up=[...S.duty.values()].filter(x=>x.date>=cur).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
