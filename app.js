@@ -4,11 +4,11 @@ const T={
 ko:{title:"열방 1부",subtitle:"출석 · 통계 · 주보",tAtt:"출석",tStu:"명단",tSta:"통계",tBul:"주보·공지",loading:"불러오는 중…",date:"모임 날짜",today:"오늘",add:"추가",newcomer:"새신자 이름 바로 추가",delMeet:"이 날짜 모임 삭제",name:"이름",note:"메모 (학교, 연락처 등)",search:"검색",stuHint:"‘쉼’으로 바꾸면 출석 화면에서 숨겨지고 기록은 그대로 남습니다.",r1:"최근 1개월",r3:"최근 3개월",r12:"1년",rAll:"전체",kAvg:"평균 출석",kMeet:"모임 횟수",kMax:"최다 출석",byMeet:"모임별 출석 인원",byPerson:"사람별 출석률",upload:"올리기",bulDateL:"날짜 (제목은 자동으로 붙습니다)",
 bulName:(d)=>{const[y,m,dd]=d.split("-");return `${y}년 ${+m}월 ${+dd}일 주보`},pdfLoading:"주보 불러오는 중…",pdfErr:"미리보기를 표시할 수 없습니다. ‘열기’를 누르세요.",
 of:(n)=>`/ ${n}명 출석`,noStu:"아직 명단이 없습니다. 아래에서 이름을 추가하세요.",active:"활동",rest:"쉼",del:"삭제",sure:"한 번 더 눌러 삭제",noMeet:"선택한 기간에 모임 기록이 없습니다.",miss:"최근 3번 연속 결석 — 연락해 보세요",times:(a,b)=>`${a}/${b}회`,open:"열기",noBul:"아직 올린 주보가 없습니다.",uploading:"올리는 중…",done:"올렸습니다",tooBig:"파일이 너무 큽니다 (20MB 이하)",saveErr:"저장하지 못했습니다: ",loadErr:"불러오지 못했습니다: ",noApi:"서버 주소가 아직 설정되지 않았습니다 (config.js).",empty:"–",
-adminBtn:"관리자",dutyTitle:"이번 주일 섬김",dutyNext:"다음 주",dutyEdit:"주일 섬김 정하기",dutyDate:"주일 날짜",dPrayer:"기도",dReading:"성경봉독",dReadingS:"봉독",dOffering:"헌금",save:"저장",saved:"저장했습니다",noDuty:"아직 정해지지 않았습니다",logout:"로그아웃",pwTitle:"관리자 로그인",pwPh:"비밀번호",pwOk:"들어가기",pwCancel:"취소",pwWrong:"비밀번호가 맞지 않습니다",refresh:"새로고침"},
+adminBtn:"관리자",dutyTitle:"이번 주일 섬김",dutyNext:"다음 주",dutyEdit:"주일 섬김 정하기",dutyDate:"주일 날짜",dPrayer:"기도",dReading:"성경봉독",group:"반",groupPh:"반 (예: 01반 · 장해동)",noGroup:"반 없음",dReadingS:"봉독",dOffering:"헌금",save:"저장",saved:"저장했습니다",noDuty:"아직 정해지지 않았습니다",logout:"로그아웃",pwTitle:"관리자 로그인",pwPh:"비밀번호",pwOk:"들어가기",pwCancel:"취소",pwWrong:"비밀번호가 맞지 않습니다",refresh:"새로고침"},
 zh:{title:"열방 1부",subtitle:"点名 · 统计 · 周报",tAtt:"点名",tStu:"名单",tSta:"统计",tBul:"周报·公告",loading:"加载中…",date:"聚会日期",today:"今天",add:"添加",newcomer:"直接添加新朋友姓名",delMeet:"删除这天的聚会",name:"姓名",note:"备注（学校、联系方式等）",search:"搜索",stuHint:"改为“暂停”后，点名页面不再显示，记录仍会保留。",r1:"最近1个月",r3:"最近3个月",r12:"1年",rAll:"全部",kAvg:"平均出席",kMeet:"聚会次数",kMax:"最多出席",byMeet:"每次聚会出席人数",byPerson:"个人出席率",upload:"上传",bulDateL:"日期（标题自动生成）",
 bulName:(d)=>{const[y,m,dd]=d.split("-");return `${y}年${+m}月${+dd}日 周报`},pdfLoading:"周报加载中…",pdfErr:"无法显示预览，请点“打开”。",
 of:(n)=>`/ ${n}人 出席`,noStu:"还没有名单，请在下面添加姓名。",active:"活跃",rest:"暂停",del:"删除",sure:"再点一次删除",noMeet:"所选时间内没有聚会记录。",miss:"最近连续3次缺席 — 请联系关心",times:(a,b)=>`${a}/${b}次`,open:"打开",noBul:"还没有上传周报。",uploading:"上传中…",done:"已上传",tooBig:"文件太大（20MB以内）",saveErr:"保存失败：",loadErr:"加载失败：",noApi:"尚未设置服务器地址（config.js）。",empty:"–",
-adminBtn:"管理员",dutyTitle:"本主日服事",dutyNext:"下周",dutyEdit:"安排主日服事",dutyDate:"主日日期",dPrayer:"祷告",dReading:"读经",dReadingS:"读经",dOffering:"奉献",save:"保存",saved:"已保存",noDuty:"尚未安排",logout:"退出",pwTitle:"管理员登录",pwPh:"密码",pwOk:"进入",pwCancel:"取消",pwWrong:"密码不正确",refresh:"刷新"}};
+adminBtn:"管理员",dutyTitle:"本主日服事",dutyNext:"下周",dutyEdit:"安排主日服事",dutyDate:"主日日期",dPrayer:"祷告",dReading:"读经",group:"小组",groupPh:"小组（例：01반 · 장해동）",noGroup:"未分组",dReadingS:"读经",dOffering:"奉献",save:"保存",saved:"已保存",noDuty:"尚未安排",logout:"退出",pwTitle:"管理员登录",pwPh:"密码",pwOk:"进入",pwCancel:"取消",pwWrong:"密码不正确",refresh:"刷新"}};
 
 let L="ko";try{L=localStorage.getItem("lang")||"ko"}catch(e){}
 let PW="";try{PW=localStorage.getItem("adminPw")||""}catch(e){}
@@ -92,14 +92,21 @@ $("pwForm").onsubmit=async e=>{
 };
 
 /* ---------- Attendance ---------- */
-const sortedStudents=()=>[...S.students.values()].sort((a,b)=>(a.note||"\uffff").localeCompare(b.note||"\uffff","ko")||a.name.localeCompare(b.name,"ko"));
+const sortedStudents=()=>[...S.students.values()].sort((a,b)=>grpKey(a).localeCompare(grpKey(b),"ko")||a.name.localeCompare(b.name,"ko"));
+const NOGRP="\uffff";
+const grpKey=s=>(s.group||"").trim()||NOGRP;
+function grouped(list){const m=new Map();for(const s of list){const k=grpKey(s);if(!m.has(k))m.set(k,[]);m.get(k).push(s)}return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],"ko"))}
+function grpHead(k,extra){let num="",lead=k===NOGRP?t("noGroup"):k;const mm=lead.match(/^(\d+)\s*반\s*[·.\-]?\s*(.*)$/);if(mm){num=mm[1];lead=mm[2]||""}
+  return `<div class="gh">${num?`<span class="gn">${esc(num)}</span>`:""}<span class="gl">${esc(lead)}</span>${extra?`<span class="gc">${extra}</span>`:""}</div>`}
+const allGroups=()=>[...new Set([...S.students.values()].map(s=>(s.group||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ko"));
+
 const isPresent=(date,sid)=>S.att.has(date+"__"+sid);
 function renderAtt(){
   const date=$("date").value||localDate();
   const list=sortedStudents().filter(s=>s.active!==false||isPresent(date,s.id));
   const n=list.filter(s=>isPresent(date,s.id)).length;
   $("cnt").textContent=n;$("cntOf").textContent=t("of")(list.length);
-  $("roll").innerHTML=list.length?list.map(s=>`<li><button data-sid="${esc(s.id)}" aria-pressed="${isPresent(date,s.id)}"><span class="dot">✓</span><span><span class="nm">${esc(s.name)}</span>${s.note?`<span class="nt">${esc(s.note)}</span>`:""}</span></button></li>`).join(""):`<li class="empty">${esc(t("noStu"))}</li>`;
+  $("roll").innerHTML=list.length?grouped(list).map(([k,ss])=>`<li class="grp">${grpHead(k,`${ss.filter(s=>isPresent(date,s.id)).length}/${ss.length}`)}<ul>${ss.map(s=>`<li><button data-sid="${esc(s.id)}" aria-pressed="${isPresent(date,s.id)}"><span class="dot">✓</span><span><span class="nm">${esc(s.name)}</span>${s.note?`<span class="nt">${esc(s.note)}</span>`:""}</span></button></li>`).join("")}</ul></li>`).join(""):`<li class="empty">${esc(t("noStu"))}</li>`;
   $("delMeet").hidden=!(S.meetings.has(date)&&n===0);
 }
 $("roll").onclick=e=>{
@@ -112,9 +119,9 @@ $("roll").onclick=e=>{
 $("date").onchange=renderAtt;
 $("today").onclick=()=>{$("date").value=localDate();renderAtt()};
 $("delMeet").onclick=()=>{const d=$("date").value;S.meetings.delete(d);renderAtt();save("deleteMeeting",{date:d})};
-async function addStudent(name,note,markDate){
+async function addStudent(name,note,markDate,group){
   name=name.trim();if(!name)return;
-  const s={id:uid("s_"),name,note:(note||"").trim(),active:true,since:localDate()};
+  const s={id:uid("s_"),name,note:(note||"").trim(),active:true,since:localDate(),group:(group||"").trim()};
   S.students.set(s.id,s);
   if(markDate){S.att.add(markDate+"__"+s.id);S.meetings.add(markDate)}
   render();
@@ -128,15 +135,17 @@ let pendingDel=null;
 function renderStu(){
   const q=$("stuSearch").value.trim().toLowerCase();
   const list=sortedStudents().filter(s=>!q||(s.name+" "+(s.note||"")).toLowerCase().includes(q));
-  $("stuList").innerHTML=list.length?list.map(s=>`<li class="${s.active===false?"off":""}"><div class="grow"><div class="nm">${esc(s.name)}</div>${s.note?`<div class="nt">${esc(s.note)}</div>`:""}</div><button class="iconbtn" data-act="tog" data-sid="${esc(s.id)}">${esc(s.active===false?t("rest"):t("active"))}</button><button data-act="del" data-sid="${esc(s.id)}" class="iconbtn${pendingDel===s.id?" danger":""}">${esc(pendingDel===s.id?t("sure"):t("del"))}</button></li>`).join(""):`<li class="empty" style="display:block">${esc(t("noStu"))}</li>`;
+  $("stuList").innerHTML=list.length?grouped(list).map(([k,ss])=>`<li class="lh">${grpHead(k,ss.length+"")}</li>`+ss.map(s=>`<li class="${s.active===false?"off":""}"><div class="grow"><div class="nm">${esc(s.name)}</div>${s.note?`<div class="nt">${esc(s.note)}</div>`:""}</div><select class="gsel" data-sid="${esc(s.id)}" aria-label="${esc(t("group"))}">${[...allGroups(),""].map(g=>`<option value="${esc(g)}"${(s.group||"")===g?" selected":""}>${esc(g?g.split("·")[0].trim():t("noGroup"))}</option>`).join("")}</select><button class="iconbtn" data-act="tog" data-sid="${esc(s.id)}">${esc(s.active===false?t("rest"):t("active"))}</button><button data-act="del" data-sid="${esc(s.id)}" class="iconbtn${pendingDel===s.id?" danger":""}">${esc(pendingDel===s.id?t("sure"):t("del"))}</button></li>`).join("")).join(""):`<li class="empty" style="display:block">${esc(t("noStu"))}</li>`;
+  $("grpNames").innerHTML=allGroups().map(g=>`<option value="${esc(g)}">`).join("");
 }
 $("stuList").onclick=e=>{
   const b=e.target.closest("button[data-act]");if(!b)return;const s=S.students.get(b.dataset.sid);if(!s)return;
   if(b.dataset.act==="tog"){s.active=s.active===false;renderStu();save("saveStudent",{student:s})}
   else{if(pendingDel!==s.id){pendingDel=s.id;renderStu();return}pendingDel=null;S.students.delete(s.id);render();save("deleteStudent",{id:s.id})}
 };
-$("stuForm").onsubmit=e=>{e.preventDefault();addStudent($("stuName").value,$("stuNote").value);$("stuName").value="";$("stuNote").value=""};
+$("stuForm").onsubmit=e=>{e.preventDefault();addStudent($("stuName").value,$("stuNote").value,null,$("stuGroup").value);$("stuName").value="";$("stuNote").value=""};
 $("stuSearch").oninput=renderStu;
+$("stuList").onchange=e=>{const sel=e.target.closest("select.gsel");if(!sel)return;const s=S.students.get(sel.dataset.sid);if(!s)return;s.group=sel.value;render();save("saveStudent",{student:s})};
 
 /* ---------- Stats ---------- */
 $("range").onclick=e=>{const b=e.target.closest("button[data-r]");if(!b)return;range=+b.dataset.r;$("range").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSta()};

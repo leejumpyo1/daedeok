@@ -79,14 +79,20 @@ input[type=date],input[type=text],input[type=search],select{border:1.5px solid v
 .btn.small{min-height:40px;padding:6px 12px;font-size:14px}
 .btn:disabled{opacity:.5;cursor:default}
 .count{display:flex;align-items:baseline;gap:10px;margin:8px 0 14px}
-.count b{font-size:52px;line-height:1;font-weight:900;color:var(--jade)}
+.count b{font-size:40px;line-height:1;font-weight:900;color:var(--jade)}
 .count span{color:var(--mute)}
 .quick button,.addform button{white-space:nowrap}
-.roll{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
-.roll button{width:100%;display:flex;align-items:center;gap:14px;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:68px;transition:background .15s,border-color .15s}
-.roll .dot{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:16px;color:transparent}
-.roll .nm{font-weight:700;display:block;overflow-wrap:anywhere}
-.roll .nt{font-size:13px;color:var(--mute);display:block;overflow-wrap:anywhere}
+.roll{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.roll .grp{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px}
+.roll .grp>ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:8px}
+.gh{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
+.gn{flex:none;background:var(--red);color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:2px 7px}
+.gl{font-weight:700;font-size:15px;flex:1}
+.gc{font-size:13px;color:var(--mute);font-weight:500}
+.roll button{width:100%;display:flex;align-items:center;gap:10px;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:48px;transition:background .15s,border-color .15s}
+.roll .dot{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:13px;color:transparent}
+.roll .nm{font-weight:600;font-size:15px;display:block;overflow-wrap:anywhere}
+.roll .nt{font-size:12px;color:var(--mute);display:block;overflow-wrap:anywhere}
 .roll button>span:last-child{flex:1}
 .roll button[aria-pressed=true]{background:var(--jadebg);border-color:var(--jade)}
 .roll button[aria-pressed=true] .dot{background:var(--jade);border-color:var(--jade);color:#fff}
@@ -112,13 +118,17 @@ h2{font-size:19px;margin:28px 0 12px}
 
 <style>
 .list{list-style:none;margin:0;padding:0;background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
-.list li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px;border-top:1px solid var(--line)}
+.list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
-.list .grow{flex:1 1 10em;overflow-wrap:anywhere}
-.list .nm{font-weight:700}
+.list .grow{flex:1 1 4em;overflow-wrap:anywhere}
+.list .nm{font-weight:600;font-size:15px}
+.list li.lh{background:light-dark(#f6f0ea,#2a221e);padding:10px 14px 4px}
+.list li.lh .gh{padding:0;width:100%}
+.gsel{min-height:40px!important;padding:6px 8px!important;font-size:13px!important;border-radius:10px!important;max-width:6em}
+.list .iconbtn{min-width:40px;min-height:40px;padding:0 8px;font-size:13px}
 .list .nt{font-size:13px;color:var(--mute)}
 .list li.off .nm{text-decoration:line-through;opacity:.6}
-.addform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;margin:8px 0 20px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.addform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;margin:8px 0 20px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
 #stuSearch{display:block;margin:0 0 16px}
 @media(max-width:520px){.addform{grid-template-columns:minmax(0,1fr)}}
 .iconbtn{flex:none;border:1.5px solid var(--line);background:none;border-radius:10px;min-width:44px;min-height:44px;padding:0 12px;font-size:14px;white-space:nowrap}
@@ -127,7 +137,9 @@ h2{font-size:19px;margin:28px 0 12px}
 <section id="stu" class="wrap" hidden>
   <form class="addform" id="stuForm">
     <input type="text" id="stuName" autocomplete="off" data-ph="name" placeholder="이름" required>
+    <input type="text" id="stuGroup" autocomplete="off" list="grpNames" data-ph="groupPh" placeholder="반 (예: 01반 · 장해동)">
     <input type="text" id="stuNote" autocomplete="off" data-ph="note" placeholder="메모 (학교, 연락처 등)">
+    <datalist id="grpNames"></datalist>
     <button class="btn" data-i="add">추가</button>
   </form>
   <input type="search" id="stuSearch" data-ph="search" placeholder="검색">

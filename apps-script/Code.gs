@@ -17,7 +17,7 @@ const ADMIN_PASSWORD = '여기에-비밀번호';   // ← 꼭 바꾸세요
 const BULLETIN_FOLDER = '열방 1부 주보';
 
 const SHEETS = {
-  students:   ['id', 'name', 'note', 'active', 'since'],
+  students:   ['id', 'name', 'note', 'active', 'since', 'group'],
   meetings:   ['date'],
   attendance: ['date', 'sid', 'at'],
   bulletins:  ['id', 'date', 'fileId', 'type', 'file', 'at'],
@@ -150,7 +150,7 @@ function mark_(date, sid, present) {
 
 function saveStudent_(s) {
   if (!s || !s.id || !String(s.name || '').trim()) throw new Error('bad request');
-  const rec = { id: s.id, name: String(s.name).trim(), note: String(s.note || '').trim(), active: s.active === false ? 'false' : 'true', since: s.since || '' };
+  const rec = { id: s.id, name: String(s.name).trim(), note: String(s.note || '').trim(), active: s.active === false ? 'false' : 'true', since: s.since || '', group: String(s.group || '').trim() };
   const sh = sheet_('students'), cols = SHEETS.students;
   const n = sh.getLastRow() - 1;
   if (n > 0) {
