@@ -128,7 +128,7 @@ h2{font-size:19px;margin:28px 0 12px}
 .list .iconbtn{min-width:40px;min-height:40px;padding:0 8px;font-size:13px}
 .list .nt{font-size:13px;color:var(--mute)}
 .list li.off .nm{text-decoration:line-through;opacity:.6}
-.addform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;margin:8px 0 20px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.addform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;margin:8px 0 20px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
 #stuSearch{display:block;margin:0 0 16px}
 @media(max-width:520px){.addform{grid-template-columns:minmax(0,1fr)}}
 .iconbtn{flex:none;border:1.5px solid var(--line);background:none;border-radius:10px;min-width:44px;min-height:44px;padding:0 12px;font-size:14px;white-space:nowrap}
@@ -138,7 +138,6 @@ h2{font-size:19px;margin:28px 0 12px}
   <form class="addform" id="stuForm">
     <input type="text" id="stuName" autocomplete="off" data-ph="name" placeholder="이름" required>
     <input type="text" id="stuGroup" autocomplete="off" list="grpNames" data-ph="groupPh" placeholder="반 (예: 01반 · 장해동)">
-    <input type="text" id="stuNote" autocomplete="off" data-ph="note" placeholder="메모 (학교, 연락처 등)">
     <datalist id="grpNames"></datalist>
     <button class="btn" data-i="add">추가</button>
   </form>
@@ -280,6 +279,36 @@ input{width:100%}input[type=file]{width:auto;max-width:100%}.bar label.f{flex:1 
     <input type="password" id="pwInput" autocomplete="current-password" data-ph="pwPh" placeholder="비밀번호" required>
     <div id="pwMsg"></div>
     <div class="acts2"><button type="button" class="btn ghost" id="pwCancel" data-i="pwCancel">취소</button><button class="btn" data-i="pwOk">들어가기</button></div>
+  </form>
+</div>
+
+<style>
+.list li:has(.srow){padding:0}
+.srow{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;text-align:start;padding:10px 14px;min-height:56px}
+.srow .grow{display:flex;flex-direction:column;flex:1}
+.srow .nt{font-size:12.5px;color:var(--mute)}.srow .nt.dim{opacity:.6}
+.srow .tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--mute)}
+.srow .chev{font-size:22px;color:var(--mute);line-height:1}
+#stuDlg form{width:min(100%,440px);max-height:90vh;overflow:auto}
+#stuDlg .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:420px){#stuDlg .two{grid-template-columns:minmax(0,1fr)}}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px}.chk input{width:22px;height:22px}
+#stuDlg .acts2{justify-content:space-between}
+</style>
+<div class="dlg" id="stuDlg" hidden>
+  <form id="stuEdit">
+    <h3 data-i="editStu">학생 정보</h3>
+    <div class="two">
+      <label class="f"><span data-i="name">이름</span><input type="text" id="pName" autocomplete="off" required></label>
+      <label class="f"><span data-i="group">반</span><input type="text" id="pGroup" list="grpNames" autocomplete="off"></label>
+      <label class="f"><span data-i="birth">생년월일</span><input type="date" id="p_birth"></label>
+      <label class="f"><span data-i="hometown">고향</span><input type="text" id="p_hometown" autocomplete="off"></label>
+      <label class="f"><span data-i="school">학교</span><input type="text" id="p_school" autocomplete="off"></label>
+      <label class="f"><span data-i="contact">연락처</span><input type="text" id="p_contact" autocomplete="off"></label>
+    </div>
+    <label class="f"><span data-i="note">메모</span><input type="text" id="pNote" autocomplete="off"></label>
+    <label class="chk"><input type="checkbox" id="pActive"><span data-i="activeL">활동 중</span></label>
+    <div class="acts2"><button type="button" class="iconbtn" id="pDel">삭제</button><span style="display:flex;gap:8px"><button type="button" class="btn ghost" id="pCancel" data-i="pwCancel">취소</button><button class="btn" data-i="save">저장</button></span></div>
   </form>
 </div>
 <script src="config.js"></script>
