@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>열방 1부</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23b8282b%22/%3E%3Cpath d=%22M28 52l15 15 30-34%22 stroke=%22white%22 stroke-width=%2212%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#15110f);--card:light-dark(#fff,#211b18);--ink:light-dark(#1c1613,#f3ece6);--mute:light-dark(#6f645d,#a99d94);--line:light-dark(#e9e1d9,#352c27);--red:light-dark(#b8282b,#d9463f);--redbg:light-dark(#b8282b,#5c1715);--jade:light-dark(#0f6b5c,#4cc2a8);--jadebg:light-dark(#e3f2ee,#143a33);--gold:#e8b33c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+:lang(zh) body,body.zh{font-family:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--redbg);color:#fff;padding:18px 0 0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:clamp(24px,6vw,34px);line-height:1.1;font-weight:900}
+.sub{opacity:.85;font-size:14px;margin-top:4px}
+.hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm{border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-weight:700;font-size:14px}
+nav[hidden]{display:none}
+.lang{display:flex;background:rgba(255,255,255,.15);border-radius:99px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:#fff;padding:8px 14px;border-radius:99px;min-height:40px;font-weight:700}
+.lang button[aria-pressed=true]{background:#fff;color:var(--red)}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav button{flex:1 0 auto;white-space:nowrap;border:0;background:none;color:#fff;opacity:.75;padding:12px 10px 14px;font-weight:700;border-bottom:4px solid transparent;min-height:48px}
+nav button[aria-selected=true]{opacity:1;border-color:var(--gold)}
+#status{font-size:14px;padding:10px 0;color:var(--mute)}
+#status.err{color:var(--red);font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1 data-i="title">열방 1부</h1>
+        <div class="sub" data-i="subtitle">출석 · 통계 · 주보</div>
+      </div>
+      <div class="hdr-r">
+      <button id="adminBtn" class="adm" type="button">관리자</button>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lk" aria-pressed="true">한국어</button>
+        <button id="lz" aria-pressed="false">中文</button>
+      </div>
+      </div>
+    </div>
+    <nav role="tablist">
+      <button role="tab" data-tab="att" aria-selected="true" data-i="tAtt">출석</button>
+      <button role="tab" data-tab="stu" aria-selected="false" data-i="tStu">명단</button>
+      <button role="tab" data-tab="sta" aria-selected="false" data-i="tSta">통계</button>
+      <button role="tab" data-tab="bul" aria-selected="false" data-i="tBul">주보·공지</button>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><div id="status" data-i="loading">불러오는 중…</div></div>
+
+<style>
+section[hidden]{display:none}
+section{padding-top:8px;padding-bottom:48px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:8px 0 20px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+input[type=date],input[type=text],input[type=search],select{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;min-height:46px;font-size:16px}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:46px;font-weight:700;background:var(--red);color:#fff}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{min-height:40px;padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.count{display:flex;align-items:baseline;gap:10px;margin:8px 0 14px}
+.count b{font-size:52px;line-height:1;font-weight:900;color:var(--jade)}
+.count span{color:var(--mute)}
+.quick button,.addform button{white-space:nowrap}
+.roll{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.roll button{width:100%;display:flex;align-items:center;gap:14px;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:68px;transition:background .15s,border-color .15s}
+.roll .dot{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:16px;color:transparent}
+.roll .nm{font-weight:700;display:block;overflow-wrap:anywhere}
+.roll .nt{font-size:13px;color:var(--mute);display:block;overflow-wrap:anywhere}
+.roll button>span:last-child{flex:1}
+.roll button[aria-pressed=true]{background:var(--jadebg);border-color:var(--jade)}
+.roll button[aria-pressed=true] .dot{background:var(--jade);border-color:var(--jade);color:#fff}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);background:var(--card);border:1.5px dashed var(--line);border-radius:16px}
+.quick{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.quick input{flex:1 1 12em}
+.quick input{flex:1}
+h2{font-size:19px;margin:28px 0 12px}
+</style>
+<section id="att" class="wrap" hidden>
+  <div class="bar">
+    <label class="f"><span data-i="date">모임 날짜</span><input type="date" id="date"></label>
+    <button class="btn ghost" id="today" data-i="today">오늘</button>
+  </div>
+  <div class="count"><b id="cnt">0</b><span id="cntOf"></span></div>
+  <ul class="roll" id="roll"></ul>
+  <form class="quick" id="quickForm">
+    <input type="text" id="quickName" autocomplete="off" data-ph="newcomer" placeholder="새신자 이름 바로 추가">
+    <button class="btn" data-i="add">추가</button>
+  </form>
+  <p><button class="btn ghost small" id="delMeet" hidden data-i="delMeet">이 날짜 모임 삭제</button></p>
+</section>
+
+<style>
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.list li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .grow{flex:1 1 10em;overflow-wrap:anywhere}
+.list .nm{font-weight:700}
+.list .nt{font-size:13px;color:var(--mute)}
+.list li.off .nm{text-decoration:line-through;opacity:.6}
+.addform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;margin:8px 0 20px;padding:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+#stuSearch{display:block;margin:0 0 16px}
+@media(max-width:520px){.addform{grid-template-columns:minmax(0,1fr)}}
+.iconbtn{flex:none;border:1.5px solid var(--line);background:none;border-radius:10px;min-width:44px;min-height:44px;padding:0 12px;font-size:14px;white-space:nowrap}
+.iconbtn.danger{border-color:var(--red);color:var(--red);font-weight:700}
+</style>
+<section id="stu" class="wrap" hidden>
+  <form class="addform" id="stuForm">
+    <input type="text" id="stuName" autocomplete="off" data-ph="name" placeholder="이름" required>
+    <input type="text" id="stuNote" autocomplete="off" data-ph="note" placeholder="메모 (학교, 연락처 등)">
+    <button class="btn" data-i="add">추가</button>
+  </form>
+  <input type="search" id="stuSearch" data-ph="search" placeholder="검색">
+  <ul class="list" id="stuList"></ul>
+  <p style="font-size:13px;color:var(--mute)" data-i="stuHint">‘쉼’으로 바꾸면 출석 화면에서 숨겨지고 기록은 그대로 남습니다.</p>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 12px}
+@media(max-width:380px){.kpi{padding:10px}}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font-size:clamp(26px,7vw,40px);line-height:1.05;font-weight:900}
+.kpi span{font-size:13px;color:var(--mute);display:block;line-height:1.3}
+.kpi:first-child b{color:var(--jade)}
+.bars{display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.bars:empty{display:none}
+.bars>.empty{border:0;padding:12px 0}
+.br{display:grid;grid-template-columns:6em minmax(0,1fr) 2.6em;align-items:center;gap:8px;font-size:14px}
+.br .tr{background:var(--line);border-radius:6px;height:22px;overflow:hidden}
+.br .fl{height:100%;background:var(--jade);border-radius:6px}
+.br.low .fl{background:var(--red)}
+.br .v{text-align:end;font-weight:700}
+.br .lb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br.person{grid-template-columns:minmax(0,1fr) auto;row-gap:4px;padding:6px 0}
+.br.person .tr{grid-column:1/-1;grid-row:2;height:14px}
+.br.person .lb{grid-row:1}.br.person .v{grid-row:1;white-space:nowrap}
+.br.person .lb{color:var(--ink);font-weight:500}
+.br.person .v{font-weight:500;color:var(--mute)}
+.warn{background:light-dark(#fff3dd,#3a2c10);border:1.5px solid var(--gold);border-radius:16px;padding:14px 16px;margin-top:12px}
+.warn b{display:block;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{background:var(--card);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:500}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg{gap:6px!important;margin:8px 0 4px;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:4px 11px;min-height:34px;font-size:13px;font-weight:500;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section id="sta" class="wrap" hidden>
+  <div class="seg" id="range">
+    <button data-r="1" aria-pressed="false" data-i="r1">최근 1개월</button>
+    <button data-r="3" aria-pressed="true" data-i="r3">최근 3개월</button>
+    <button data-r="12" aria-pressed="false" data-i="r12">1년</button>
+    <button data-r="0" aria-pressed="false" data-i="rAll">전체</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="kAvg">–</b><span data-i="kAvg">평균 출석</span></div>
+    <div class="kpi"><b id="kMeet">–</b><span data-i="kMeet">모임 횟수</span></div>
+    <div class="kpi"><b id="kMax">–</b><span data-i="kMax">최다 출석</span></div>
+  </div>
+  <div id="missBox"></div>
+  <h2 data-i="byMeet">모임별 출석 인원</h2>
+  <div class="bars" id="meetBars"></div>
+  <h2 data-i="byPerson">사람별 출석률</h2>
+  <div class="bars" id="personBars"></div>
+</section>
+
+<style>
+.bul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.bul li{background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.bul img{display:block;width:100%;height:auto;background:var(--line)}
+.pages{display:flex;flex-direction:column;gap:6px;background:var(--line)}
+.pages canvas{display:block;width:100%;height:auto;background:#fff}
+.pages .ld{padding:28px 16px;text-align:center;color:var(--mute);font-size:14px}
+.bul .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px}
+.bul .grow{flex:1 1 12em}
+.bul .t{font-weight:700;overflow-wrap:anywhere}
+.bul .d{font-size:13px;color:var(--mute)}
+.bul .acts{display:flex;gap:8px;flex:none;margin-inline-start:auto}
+.bul .acts>*{height:44px;min-height:44px;min-width:72px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1;margin:0}
+.bul a.btn{text-decoration:none;border:1.5px solid var(--red)}
+.up{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:12px;margin:8px 0 20px}
+.up .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11em);gap:12px}
+@media(max-width:480px){.up .two{grid-template-columns:minmax(0,1fr)}}
+input{width:100%}input[type=file]{width:auto;max-width:100%}.bar label.f{flex:1 1 12em}.bar input{width:100%}
+#bulFile{font-size:15px}
+#bulMsg{font-size:14px;color:var(--mute)}
+</style>
+<section id="bul" class="wrap">
+  <form class="up" id="bulForm">
+    <input type="file" id="bulFile" accept="application/pdf,image/*" required>
+    <label class="f"><span data-i="bulDateL">날짜</span><input type="date" id="bulDate"></label>
+    <button class="btn" id="bulBtn" data-i="upload">올리기</button>
+    <div id="bulMsg"></div>
+  </form>
+  <ul class="bul" id="bulList"></ul>
+</section>
+
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:10}
+.dlg[hidden]{display:none}
+.dlg form{background:var(--card);border-radius:18px;padding:20px;width:min(100%,360px);display:grid;gap:12px}
+.dlg h3{margin:0;font-size:20px}
+.dlg .acts2{display:flex;gap:10px;justify-content:flex-end}
+#pwMsg{color:var(--red);font-size:14px;min-height:1em}
+</style>
+<div class="dlg" id="pwDlg" hidden>
+  <form id="pwForm">
+    <h3 data-i="pwTitle">관리자 로그인</h3>
+    <input type="password" id="pwInput" autocomplete="current-password" data-ph="pwPh" placeholder="비밀번호" required>
+    <div id="pwMsg"></div>
+    <div class="acts2"><button type="button" class="btn ghost" id="pwCancel" data-i="pwCancel">취소</button><button class="btn" data-i="pwOk">들어가기</button></div>
+  </form>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
