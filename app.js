@@ -61,16 +61,18 @@ function applyLang(){
   document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string")e.textContent=v});
   document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
   $("lk").setAttribute("aria-pressed",L==="ko");$("lz").setAttribute("aria-pressed",L==="zh");
-  $("adminBtn").textContent=admin?t("logout"):t("adminBtn");
+  setAdminBtn();
   document.title=t("title");render();
 }
 $("lk").onclick=()=>{L="ko";try{localStorage.setItem("lang",L)}catch(e){}applyLang()};
 $("lz").onclick=()=>{L="zh";try{localStorage.setItem("lang",L)}catch(e){}applyLang()};
 
+const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',UNLOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+function setAdminBtn(){const b=$("adminBtn");b.innerHTML=admin?UNLOCK:LOCK;b.classList.toggle("on",admin);const l=admin?t("logout"):t("adminBtn");b.setAttribute("aria-label",l);b.title=l}
 function applyRole(){
   document.querySelector("nav").hidden=!admin;
   $("bulForm").hidden=!admin;$("dutyForm").hidden=!admin;
-  $("adminBtn").textContent=admin?t("logout"):t("adminBtn");
+  setAdminBtn();
   if(!admin&&tab!=="bul")go("bul");
 }
 function go(name){tab=name;document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===name));document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==name);render()}

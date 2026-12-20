@@ -30,7 +30,8 @@ header .wrap{position:relative}
 h1{margin:0;font-size:clamp(24px,6vw,34px);line-height:1.1;font-weight:900}
 .sub{opacity:.85;font-size:14px;margin-top:4px}
 .hdr-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
-.adm{border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:99px;padding:3px 12px;min-height:30px;font-weight:700;font-size:12px}
+.adm{border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:50%;width:36px;height:36px;padding:0;display:grid;place-items:center}
+.adm.on{background:#fff;color:var(--red);border-color:#fff}
 nav[hidden]{display:none}
 .lang{display:flex;background:rgba(255,255,255,.15);border-radius:99px;padding:2px;z-index:2}
 .lang button{border:0;background:none;color:#fff;padding:4px 11px;border-radius:99px;min-height:32px;font-weight:700;font-size:13px}
@@ -53,7 +54,7 @@ nav button[aria-selected=true]{opacity:1;border-color:var(--gold)}
         <button id="lk" aria-pressed="true">한국어</button>
         <button id="lz" aria-pressed="false">中文</button>
       </div>
-      <button id="adminBtn" class="adm" type="button">관리자</button>
+      <button id="adminBtn" class="adm" type="button" aria-label="관리자" title="관리자"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
       </div>
     </div>
     <nav role="tablist">
