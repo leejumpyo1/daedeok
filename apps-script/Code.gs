@@ -15,6 +15,7 @@
 
 const ADMIN_PASSWORD = '여기에-비밀번호';   // ← 꼭 바꾸세요
 const BULLETIN_FOLDER = '열방 1부 주보';
+const SHEET_ID = '1I9AYFjiheSJk725dxXVcz_jrSR1DXXTOrYe_sKO_ghs'; // "열방 1부 출석 데이터"
 
 const SHEETS = {
   students:   ['id', 'name', 'note', 'active', 'since', 'group', 'birth', 'school', 'hometown', 'contact'],
@@ -93,7 +94,7 @@ function route_(req) {
 
 // ---------- 시트 도우미 ----------
 function sheet_(name) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
