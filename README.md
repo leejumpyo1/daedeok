@@ -3,13 +3,13 @@
 교회 열방 1부·2부·3부 출석 체크 앱 (한국어 / 中文). 한 사이트를 모든 부서가 함께 씁니다.
 
 - **주소**: `?d=1` (1부, 한국어·中文), `?d=2` (2부, 한국어·English), `?d=3` (3부, 한국어·English)
-- 부서별 두 번째 언어는 departments.langs 에서 정합니다 (예: `{ko,en}`, `{ko,zh}`).
+- 부서별 두 번째 언어는 ch_departments.langs 에서 정합니다 (예: `{ko,en}`, `{ko,zh}`).
 - **화면**: GitHub Pages 정적 페이지 (`index.html`, `app.js`, `config.js`)
-- **데이터**: Supabase 프로젝트 `daedeok` (서울 리전)
-  - 테이블: departments, students, meetings, attendance, duties, bulletins
+- **데이터**: Supabase 공용 프로젝트 “mini apps” (예전 이름 garage, 서울 리전) — 교회 앱 테이블·함수는 모두 `ch_` 로 시작
+  - 테이블: ch_departments, ch_students, ch_meetings, ch_attendance, ch_duties, ch_bulletins
   - 브라우저는 테이블에 직접 접근하지 않고, 비밀번호를 확인하는 함수(RPC)만 부릅니다.
   - 각 부서는 자기 데이터만 보고 고칠 수 있습니다.
-- **주보 파일**: Supabase Storage `bulletins` 버킷, 올리기·지우기는 Edge Function `bulletin`
+- **주보 파일**: Supabase Storage `church-bulletins` 버킷, 올리기·지우기는 Edge Function `church-bulletin`
 
 ## 권한
 - 누구나: 그 부서의 주보, 이번 주일 섬김(기도·성경봉독·헌금)
@@ -19,8 +19,8 @@
 ## 새 부서 추가 (예: 4부)
 Supabase SQL 편집기에서:
 ```sql
-insert into departments(id, name, pw_hash)
-values ('4', '열방 4부', extensions.crypt('처음-비밀번호', extensions.gen_salt('bf')));
+insert into ch_departments(id, name, pw_hash, langs)
+values ('4', '열방 4부', extensions.crypt('처음-비밀번호', extensions.gen_salt('bf')), array['ko','en']);
 ```
 그다음 `?d=4` 주소를 쓰면 됩니다.
 

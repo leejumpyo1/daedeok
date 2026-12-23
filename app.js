@@ -52,7 +52,7 @@ async function rpc(fn,args){
 }
 async function edge(fd){
   fd.append("dept",DEPT);fd.append("pw",PW);
-  const res=await fetch(SB+"/functions/v1/bulletin",{method:"POST",headers:{apikey:KEY},body:fd});
+  const res=await fetch(SB+"/functions/v1/church-bulletin",{method:"POST",headers:{apikey:KEY},body:fd});
   const j=await res.json().catch(()=>({}));
   if(!res.ok||j.error)throw new Error(j.error||("HTTP "+res.status));
   return j;
@@ -61,20 +61,20 @@ const A=(o={})=>Object.assign({p_dept:DEPT,p_pw:PW},o);
 async function api(action,d={}){
   if(!API)throw new Error(t("noApi"));
   switch(action){
-    case"bulletins":return await rpc("dept_public",{p_dept:DEPT});
-    case"login":return{admin:!!(await rpc("dept_login",A()))};
-    case"all":return await rpc("dept_all",A());
-    case"mark":return rpc("mark",A({p_date:d.date,p_sid:d.sid,p_present:!!d.present}));
-    case"saveStudent":return rpc("save_student",A({p_s:d.student}));
-    case"deleteStudent":return rpc("delete_student",A({p_id:d.id}));
-    case"deleteMeeting":return rpc("delete_meeting",A({p_date:d.date}));
-    case"setDuty":return rpc("set_duty",A({p_date:d.duty.date,p_prayer:d.duty.prayer,p_reading:d.duty.reading,p_offering:d.duty.offering}));
-    case"changePw":return rpc("change_pw",{p_dept:DEPT,p_old:PW,p_new:d.pw});
+    case"bulletins":return await rpc("ch_public",{p_dept:DEPT});
+    case"login":return{admin:!!(await rpc("ch_login",A()))};
+    case"all":return await rpc("ch_all",A());
+    case"mark":return rpc("ch_mark",A({p_date:d.date,p_sid:d.sid,p_present:!!d.present}));
+    case"saveStudent":return rpc("ch_save_student",A({p_s:d.student}));
+    case"deleteStudent":return rpc("ch_delete_student",A({p_id:d.id}));
+    case"deleteMeeting":return rpc("ch_delete_meeting",A({p_date:d.date}));
+    case"setDuty":return rpc("ch_set_duty",A({p_date:d.duty.date,p_prayer:d.duty.prayer,p_reading:d.duty.reading,p_offering:d.duty.offering}));
+    case"changePw":return rpc("ch_change_pw",{p_dept:DEPT,p_old:PW,p_new:d.pw});
     case"deleteBulletin":{const fd=new FormData();fd.append("action","delete");fd.append("id",d.id);return edge(fd)}
   }
   throw new Error("unknown action");
 }
-const pubUrl=p=>SB+"/storage/v1/object/public/bulletins/"+String(p).split("/").map(encodeURIComponent).join("/");
+const pubUrl=p=>SB+"/storage/v1/object/public/church-bulletins/"+String(p).split("/").map(encodeURIComponent).join("/");
 let loading=true;
 function setName(n){if(!n)return;T.ko.title=n;T.zh.title=n;T.en.title=n;$("h1t").textContent=n;document.title=n}
 async function save(action,data){try{await api(action,data);status("")}catch(e){status(t("saveErr")+e.message,true);load()}}

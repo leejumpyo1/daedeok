@@ -1,5 +1,6 @@
-// Supabase 연결 (공개 키 — 브라우저에 있어도 되는 키입니다)
+// Supabase 연결 — 공용 프로젝트 "mini apps" (교회 앱 테이블은 ch_ 로 시작)
+// 공개 키라서 브라우저에 있어도 됩니다.
 window.APP_CONFIG = {
-  SUPABASE_URL: "https://pqlkufodsydwnsbdwfgb.supabase.co",
-  SUPABASE_KEY: "sb_publishable_5NVzTEKia7GCjoXExqpZ1Q_sHnG-yVt"
+  SUPABASE_URL: "https://qqrftmziieecklxtmthl.supabase.co",
+  SUPABASE_KEY: "sb_publishable_QRPahF6kLFu_lZtyIdDBkA_V3wqqV37"
 };
