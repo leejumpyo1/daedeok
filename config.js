@@ -1,4 +1,5 @@
-// Apps Script 웹 앱 주소 (배포 후 받은 …/exec URL)
+// Supabase 연결 (공개 키 — 브라우저에 있어도 되는 키입니다)
 window.APP_CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbx6ADQyh0plwJmirkCd4Oan9vQE0oQtDekHjnfYtemsJvpApKcQ_Fjc5LUDGHu2BkAU4Q/exec"
+  SUPABASE_URL: "https://pqlkufodsydwnsbdwfgb.supabase.co",
+  SUPABASE_KEY: "sb_publishable_5NVzTEKia7GCjoXExqpZ1Q_sHnG-yVt"
 };

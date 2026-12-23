@@ -1,24 +1,26 @@
-# 열방 1부 — 출석 · 통계 · 주보
+# 열방 출석 · 통계 · 주보
 
-중국인 유학생부 출석 체크 앱 (한국어 / 中文).
+교회 열방 1부·2부·3부 출석 체크 앱 (한국어 / 中文). 한 사이트를 모든 부서가 함께 씁니다.
 
-- **화면**: GitHub Pages 의 정적 페이지 (`index.html`, `app.js`, `config.js`)
-- **데이터**: 구글 시트 "열방 1부 출석 데이터" (탭: students, meetings, attendance, bulletins, duties)
-- **서버**: 그 시트에 붙은 Google Apps Script (`apps-script/Code.gs`)
-- **주보 파일**: 구글 드라이브 "열방 1부 주보" 폴더
+- **주소**: `https://leejumpyo1.github.io/daedeok/?d=1` (1부), `?d=2` (2부), `?d=3` (3부)
+- **화면**: GitHub Pages 정적 페이지 (`index.html`, `app.js`, `config.js`)
+- **데이터**: Supabase 프로젝트 `daedeok` (서울 리전)
+  - 테이블: departments, students, meetings, attendance, duties, bulletins
+  - 브라우저는 테이블에 직접 접근하지 않고, 비밀번호를 확인하는 함수(RPC)만 부릅니다.
+  - 각 부서는 자기 데이터만 보고 고칠 수 있습니다.
+- **주보 파일**: Supabase Storage `bulletins` 버킷, 올리기·지우기는 Edge Function `bulletin`
 
 ## 권한
-- 누구나: 주보, 이번 주일 섬김(기도·성경 봉독·헌금) 보기
-- 관리자(비밀번호): 출석 체크, 명단, 통계, 주보 올리기·삭제, 주일 섬김 정하기
-  - 비밀번호는 `Code.gs` 의 `ADMIN_PASSWORD` 에만 있고, 페이지 코드에는 없습니다.
+- 누구나: 그 부서의 주보, 이번 주일 섬김(기도·성경봉독·헌금)
+- 관리자(부서 비밀번호): 출석, 명단·학생 정보, 통계, 주보 올리기, 섬김 정하기
+- 비밀번호는 ‘명단’ 탭 맨 아래에서 바꿀 수 있습니다.
 
-## 설치
-1. 구글 시트 → 확장 프로그램 → Apps Script → `apps-script/Code.gs` 내용 붙여넣기
-2. `ADMIN_PASSWORD` 변경
-3. 배포 → 새 배포 → 웹 앱 (실행: 나 / 액세스: 모든 사용자)
-4. 받은 `…/exec` 주소를 `config.js` 의 `API_URL` 에 넣기
-5. GitHub 저장소 Settings → Pages → Branch: `main` / root
+## 새 부서 추가 (예: 4부)
+Supabase SQL 편집기에서:
+```sql
+insert into departments(id, name, pw_hash)
+values ('4', '열방 4부', extensions.crypt('처음-비밀번호', extensions.gen_salt('bf')));
+```
+그다음 `?d=4` 주소를 쓰면 됩니다.
 
-## 시트 직접 수정
-시트에서 이름·메모를 직접 고쳐도 됩니다. 앱을 다시 열면 반영됩니다.
-`students.active` 를 `false` 로 바꾸면 ‘쉼’ 상태가 됩니다.
+`legacy-apps-script/` 는 예전 구글 시트 버전(보관용)입니다.

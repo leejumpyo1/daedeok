@@ -1,17 +1,21 @@
 {
-const API = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || "";
+const CFG = window.APP_CONFIG || {};
+const SB = (CFG.SUPABASE_URL || "").replace(/\/$/, ""), KEY = CFG.SUPABASE_KEY || "";
+const API = SB && KEY;
+const DEPT = (new URLSearchParams(location.search).get("d") || "1").replace(/[^\w-]/g, "").slice(0, 20) || "1";
+const PWKEY = "adminPw_" + DEPT;
 const T={
 ko:{title:"열방 1부",subtitle:"출석 · 통계 · 주보",tAtt:"출석",tStu:"명단",tSta:"통계",tBul:"주보·공지",loading:"불러오는 중…",date:"모임 날짜",today:"오늘",add:"추가",newcomer:"새신자 이름 바로 추가",delMeet:"이 날짜 모임 삭제",name:"이름",note:"메모",search:"검색",stuHint:"‘쉼’으로 바꾸면 출석 화면에서 숨겨지고 기록은 그대로 남습니다.",r1:"최근 1개월",r3:"최근 3개월",r12:"1년",rAll:"전체",kAvg:"평균 출석",kMeet:"모임 횟수",kMax:"최다 출석",byMeet:"모임별 출석 인원",byPerson:"사람별 출석률",upload:"올리기",bulDateL:"날짜 (제목은 자동으로 붙습니다)",
 bulName:(d)=>{const[y,m,dd]=d.split("-");return `${y}년 ${+m}월 ${+dd}일 주보`},pdfLoading:"주보 불러오는 중…",pdfErr:"미리보기를 표시할 수 없습니다. ‘열기’를 누르세요.",
-of:(n)=>`/ ${n}명 출석`,noStu:"아직 명단이 없습니다. 아래에서 이름을 추가하세요.",active:"활동",rest:"쉼",del:"삭제",sure:"한 번 더 눌러 삭제",noMeet:"선택한 기간에 모임 기록이 없습니다.",miss:"최근 3번 연속 결석 — 연락해 보세요",times:(a,b)=>`${a}/${b}회`,open:"열기",noBul:"아직 올린 주보가 없습니다.",uploading:"올리는 중…",done:"올렸습니다",tooBig:"파일이 너무 큽니다 (20MB 이하)",saveErr:"저장하지 못했습니다: ",loadErr:"불러오지 못했습니다: ",noApi:"서버 주소가 아직 설정되지 않았습니다 (config.js).",empty:"–",
-adminBtn:"관리자",dutyTitle:"이번 주일 섬김",dutyNext:"다음 주",dutyEdit:"주일 섬김 정하기",dutyDate:"주일 날짜",dPrayer:"기도",dReading:"성경봉독",birth:"생년월일",school:"학교",hometown:"고향",contact:"연락처 (전화·위챗)",noInfo:"정보 없음 — 눌러서 입력",editStu:"학생 정보",activeL:"활동 중 (끄면 ‘쉼’)",group:"반",groupPh:"반 (예: 01반 · 장해동)",noGroup:"반 없음",dReadingS:"봉독",dOffering:"헌금",save:"저장",saved:"저장했습니다",noDuty:"아직 정해지지 않았습니다",logout:"로그아웃",pwTitle:"관리자 로그인",pwPh:"비밀번호",pwOk:"들어가기",pwCancel:"취소",pwWrong:"비밀번호가 맞지 않습니다",refresh:"새로고침"},
+of:(n)=>`/ ${n}명 출석`,noStu:"아직 명단이 없습니다. 아래에서 이름을 추가하세요.",active:"활동",rest:"쉼",del:"삭제",sure:"한 번 더 눌러 삭제",noMeet:"선택한 기간에 모임 기록이 없습니다.",miss:"최근 3번 연속 결석 — 연락해 보세요",times:(a,b)=>`${a}/${b}회`,open:"열기",noBul:"아직 올린 주보가 없습니다.",uploading:"올리는 중…",done:"올렸습니다",tooBig:"파일이 너무 큽니다 (20MB 이하)",saveErr:"저장하지 못했습니다: ",loadErr:"불러오지 못했습니다: ",noApi:"서버가 아직 설정되지 않았습니다 (config.js).",empty:"–",
+adminBtn:"관리자",dutyTitle:"이번 주일 섬김",dutyNext:"다음 주",dutyEdit:"주일 섬김 정하기",dutyDate:"주일 날짜",dPrayer:"기도",dReading:"성경봉독",pwcTitle:"관리자 비밀번호 바꾸기",npw:"새 비밀번호 (6자 이상)",npw2:"새 비밀번호 확인",pwShort:"6자 이상 입력하세요",pwMismatch:"두 비밀번호가 다릅니다",pwChanged:"비밀번호를 바꿨습니다. 다른 관리자에게도 알려 주세요.",birth:"생년월일",school:"학교",hometown:"고향",contact:"연락처 (전화·위챗)",noInfo:"정보 없음 — 눌러서 입력",editStu:"학생 정보",activeL:"활동 중 (끄면 ‘쉼’)",group:"반",groupPh:"반 (예: 01반 · 장해동)",noGroup:"반 없음",dReadingS:"봉독",dOffering:"헌금",save:"저장",saved:"저장했습니다",noDuty:"아직 정해지지 않았습니다",logout:"로그아웃",pwTitle:"관리자 로그인",pwPh:"비밀번호",pwOk:"들어가기",pwCancel:"취소",pwWrong:"비밀번호가 맞지 않습니다",refresh:"새로고침"},
 zh:{title:"열방 1부",subtitle:"点名 · 统计 · 周报",tAtt:"点名",tStu:"名单",tSta:"统计",tBul:"周报·公告",loading:"加载中…",date:"聚会日期",today:"今天",add:"添加",newcomer:"直接添加新朋友姓名",delMeet:"删除这天的聚会",name:"姓名",note:"备注",search:"搜索",stuHint:"改为“暂停”后，点名页面不再显示，记录仍会保留。",r1:"最近1个月",r3:"最近3个月",r12:"1年",rAll:"全部",kAvg:"平均出席",kMeet:"聚会次数",kMax:"最多出席",byMeet:"每次聚会出席人数",byPerson:"个人出席率",upload:"上传",bulDateL:"日期（标题自动生成）",
 bulName:(d)=>{const[y,m,dd]=d.split("-");return `${y}年${+m}月${+dd}日 周报`},pdfLoading:"周报加载中…",pdfErr:"无法显示预览，请点“打开”。",
 of:(n)=>`/ ${n}人 出席`,noStu:"还没有名单，请在下面添加姓名。",active:"活跃",rest:"暂停",del:"删除",sure:"再点一次删除",noMeet:"所选时间内没有聚会记录。",miss:"最近连续3次缺席 — 请联系关心",times:(a,b)=>`${a}/${b}次`,open:"打开",noBul:"还没有上传周报。",uploading:"上传中…",done:"已上传",tooBig:"文件太大（20MB以内）",saveErr:"保存失败：",loadErr:"加载失败：",noApi:"尚未设置服务器地址（config.js）。",empty:"–",
-adminBtn:"管理员",dutyTitle:"本主日服事",dutyNext:"下周",dutyEdit:"安排主日服事",dutyDate:"主日日期",dPrayer:"祷告",dReading:"读经",birth:"出生日期",school:"学校",hometown:"家乡",contact:"联系方式（电话·微信）",noInfo:"暂无信息 — 点击填写",editStu:"学生信息",activeL:"活跃（关闭为“暂停”）",group:"小组",groupPh:"小组（例：01반 · 장해동）",noGroup:"未分组",dReadingS:"读经",dOffering:"奉献",save:"保存",saved:"已保存",noDuty:"尚未安排",logout:"退出",pwTitle:"管理员登录",pwPh:"密码",pwOk:"进入",pwCancel:"取消",pwWrong:"密码不正确",refresh:"刷新"}};
+adminBtn:"管理员",dutyTitle:"本主日服事",dutyNext:"下周",dutyEdit:"安排主日服事",dutyDate:"主日日期",dPrayer:"祷告",dReading:"读经",pwcTitle:"修改管理员密码",npw:"新密码（至少6位）",npw2:"确认新密码",pwShort:"请输入至少6位",pwMismatch:"两次密码不一致",pwChanged:"密码已修改，请告知其他管理员。",birth:"出生日期",school:"学校",hometown:"家乡",contact:"联系方式（电话·微信）",noInfo:"暂无信息 — 点击填写",editStu:"学生信息",activeL:"活跃（关闭为“暂停”）",group:"小组",groupPh:"小组（例：01반 · 장해동）",noGroup:"未分组",dReadingS:"读经",dOffering:"奉献",save:"保存",saved:"已保存",noDuty:"尚未安排",logout:"退出",pwTitle:"管理员登录",pwPh:"密码",pwOk:"进入",pwCancel:"取消",pwWrong:"密码不正确",refresh:"刷新"}};
 
 let L="ko";try{L=localStorage.getItem("lang")||"ko"}catch(e){}
-let PW="";try{PW=localStorage.getItem("adminPw")||""}catch(e){}
+let PW="";try{PW=localStorage.getItem(PWKEY)||""}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t=k=>T[L][k];
@@ -27,31 +31,59 @@ $("date").value=localDate();$("bulDate").value=localDate();
 function status(msg,err){const s=$("status");s.textContent=msg||"";s.className=err?"err":"";s.hidden=!msg}
 
 /* ---------- API ---------- */
-async function api(action,data={}){
-  if(!API)throw new Error(t("noApi"));
-  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,pw:PW,...data})});
-  const j=await res.json();
-  if(!j.ok)throw new Error(j.error||"error");
+async function rpc(fn,args){
+  const res=await fetch(SB+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});
+  const txt=await res.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+  if(!res.ok)throw new Error((j&&j.message)||("HTTP "+res.status));
   return j;
 }
+async function edge(fd){
+  fd.append("dept",DEPT);fd.append("pw",PW);
+  const res=await fetch(SB+"/functions/v1/bulletin",{method:"POST",headers:{apikey:KEY},body:fd});
+  const j=await res.json().catch(()=>({}));
+  if(!res.ok||j.error)throw new Error(j.error||("HTTP "+res.status));
+  return j;
+}
+const A=(o={})=>Object.assign({p_dept:DEPT,p_pw:PW},o);
+async function api(action,d={}){
+  if(!API)throw new Error(t("noApi"));
+  switch(action){
+    case"bulletins":return await rpc("dept_public",{p_dept:DEPT});
+    case"login":return{admin:!!(await rpc("dept_login",A()))};
+    case"all":return await rpc("dept_all",A());
+    case"mark":return rpc("mark",A({p_date:d.date,p_sid:d.sid,p_present:!!d.present}));
+    case"saveStudent":return rpc("save_student",A({p_s:d.student}));
+    case"deleteStudent":return rpc("delete_student",A({p_id:d.id}));
+    case"deleteMeeting":return rpc("delete_meeting",A({p_date:d.date}));
+    case"setDuty":return rpc("set_duty",A({p_date:d.duty.date,p_prayer:d.duty.prayer,p_reading:d.duty.reading,p_offering:d.duty.offering}));
+    case"changePw":return rpc("change_pw",{p_dept:DEPT,p_old:PW,p_new:d.pw});
+    case"deleteBulletin":{const fd=new FormData();fd.append("action","delete");fd.append("id",d.id);return edge(fd)}
+  }
+  throw new Error("unknown action");
+}
+const pubUrl=p=>SB+"/storage/v1/object/public/bulletins/"+String(p).split("/").map(encodeURIComponent).join("/");
+let loading=true;
+function setName(n){if(!n)return;T.ko.title=n;T.zh.title=n;$("h1t").textContent=n;document.title=n}
 async function save(action,data){try{await api(action,data);status("")}catch(e){status(t("saveErr")+e.message,true);load()}}
 
 async function load(){
+  $("topbar").classList.add("on");
   try{
     if(admin){
-      const j=await api("all");
+      const j=await api("all");setName(j.name);
       S.students=new Map(j.students.map(s=>[s.id,s]));
       S.meetings=new Set(j.meetings);
       S.att=new Set(j.attendance.map(a=>a.date+"__"+a.sid));
       S.bul=new Map(j.bulletins.map(b=>[b.id,b]));
       S.duty=new Map((j.duties||[]).map(d=>[d.date,d]));
     }else{
-      const j=await api("bulletins");
+      const j=await api("bulletins");setName(j.name);
       S.bul=new Map(j.bulletins.map(b=>[b.id,b]));
       S.duty=new Map((j.duties||[]).map(d=>[d.date,d]));
     }
     status("");
   }catch(e){status(t("loadErr")+e.message,true)}
+  loading=false;$("topbar").classList.remove("on");
   render();
 }
 
@@ -79,15 +111,15 @@ function go(name){tab=name;document.querySelectorAll("nav button").forEach(x=>x.
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 
 $("adminBtn").onclick=()=>{
-  if(admin){admin=false;PW="";try{localStorage.removeItem("adminPw")}catch(e){}S.students.clear();S.meetings.clear();S.att.clear();applyRole();render();return}
+  if(admin){admin=false;PW="";try{localStorage.removeItem(PWKEY)}catch(e){}S.students.clear();S.meetings.clear();S.att.clear();applyRole();render();return}
   $("pwMsg").textContent="";$("pwInput").value="";$("pwDlg").hidden=false;$("pwInput").focus();
 };
 $("pwCancel").onclick=()=>{$("pwDlg").hidden=true};
 $("pwForm").onsubmit=async e=>{
   e.preventDefault();PW=$("pwInput").value;
   try{const j=await api("login");if(!j.admin)throw 0;
-    admin=true;try{localStorage.setItem("adminPw",PW)}catch(_){}
-    $("pwDlg").hidden=true;applyRole();go("att");status(t("loading"));load().then(fillDutyForm);
+    admin=true;try{localStorage.setItem(PWKEY,PW)}catch(_){}
+    $("pwDlg").hidden=true;loading=true;applyRole();go("att");load().then(fillDutyForm);
   }catch(_){PW="";$("pwMsg").textContent=t("pwWrong")}
 };
 
@@ -102,6 +134,7 @@ const allGroups=()=>[...new Set([...S.students.values()].map(s=>(s.group||"").tr
 
 const isPresent=(date,sid)=>S.att.has(date+"__"+sid);
 function renderAtt(){
+  if(loading){$("cnt").textContent="–";$("cntOf").textContent="";$("roll").innerHTML=[1,2].map(()=>`<li class="grp skc">${SK(4)}</li>`).join("");return}
   const date=$("date").value||localDate();
   const list=sortedStudents().filter(s=>s.active!==false||isPresent(date,s.id));
   const n=list.filter(s=>isPresent(date,s.id)).length;
@@ -135,6 +168,7 @@ const PF=["birth","school","hometown","contact"];
 const age=b=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(b||""))return"";const[y,m,d]=b.split("-").map(Number),n=new Date();let a=n.getFullYear()-y;if(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d))a--;return a};
 const fmtBirth=b=>{if(!b)return"";const a=age(b);const[y,m,d]=b.split("-");return (L==="ko"?`${+m}/${+d}`:`${+m}月${+d}日`)+(a!==""?` (${a})`:"")};
 function renderStu(){
+  if(loading){$("stuList").innerHTML=`<li class="skc">${SK(6)}</li>`;return}
   const q=$("stuSearch").value.trim().toLowerCase();
   const list=sortedStudents().filter(s=>!q||[s.name,s.note,s.school,s.hometown,s.contact,s.group].join(" ").toLowerCase().includes(q));
   $("stuList").innerHTML=list.length?grouped(list).map(([k,ss])=>`<li class="lh">${grpHead(k,ss.length+"")}</li>`+ss.map(s=>{const sub=[s.school,s.hometown,fmtBirth(s.birth)].filter(Boolean).join(" · ");return `<li class="${s.active===false?"off":""}"><button type="button" class="srow" data-sid="${esc(s.id)}"><span class="grow"><span class="nm">${esc(s.name)}</span>${sub?`<span class="nt">${esc(sub)}</span>`:`<span class="nt dim">${esc(t("noInfo"))}</span>`}</span>${s.active===false?`<span class="tag">${esc(t("rest"))}</span>`:""}<span class="chev" aria-hidden="true">›</span></button></li>`}).join("")).join(""):`<li class="empty" style="display:block">${esc(t("noStu"))}</li>`;
@@ -165,10 +199,18 @@ $("stuEdit").onsubmit=e=>{
 };
 $("stuForm").onsubmit=e=>{e.preventDefault();addStudent($("stuName").value,"",null,$("stuGroup").value);$("stuName").value=""};
 $("stuSearch").oninput=renderStu;
+$("pwChange").onsubmit=async e=>{
+  e.preventDefault();const a=$("npw1").value,b=$("npw2").value;
+  if(a.length<6){$("pwcMsg").textContent=t("pwShort");return}
+  if(a!==b){$("pwcMsg").textContent=t("pwMismatch");return}
+  try{await api("changePw",{pw:a});PW=a;try{localStorage.setItem(PWKEY,PW)}catch(_){}$("npw1").value=$("npw2").value="";$("pwcMsg").textContent=t("pwChanged")}
+  catch(err){$("pwcMsg").textContent=t("saveErr")+err.message}
+};
 
 /* ---------- Stats ---------- */
 $("range").onclick=e=>{const b=e.target.closest("button[data-r]");if(!b)return;range=+b.dataset.r;$("range").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSta()};
 function renderSta(){
+  if(loading){$("meetBars").innerHTML=SK(5);$("personBars").innerHTML="";return}
   let from="0000";if(range){const d=new Date();d.setMonth(d.getMonth()-range);from=localDate(d)}
   const today=localDate();
   const meets=[...S.meetings].filter(d=>d>=from&&d<=today).sort();
@@ -189,7 +231,7 @@ function renderSta(){
 
 /* ---------- Bulletins ---------- */
 let pendingBul=null;
-const driveUrl=id=>"https://drive.google.com/file/d/"+encodeURIComponent(id)+"/view";
+
 const sunday=(add=0)=>{const d=new Date();d.setDate(d.getDate()+((7-d.getDay())%7)+add*7);return localDate(d)};
 function fillDutyForm(){const d=S.duty.get($("dutyDate").value)||{};$("dPrayer").value=d.prayer||"";$("dReading").value=d.reading||"";$("dOffering").value=d.offering||""}
 function renderDuty(){
@@ -211,20 +253,21 @@ $("dutyForm").onsubmit=async e=>{
   if(d.prayer||d.reading||d.offering)S.duty.set(d.date,d);else S.duty.delete(d.date);
   renderDuty();await save("setDuty",{duty:d});status(t("saved"));setTimeout(()=>status(""),1500);
 };
+const SK=n=>Array.from({length:n},()=>'<span class="sk"></span>').join("");
 function renderBul(){
+  if(loading){$("dutyBox").innerHTML=`<div class="skw">${SK(1)}<div class="sk3">${SK(3)}</div></div>`;$("bulList").innerHTML=`<li class="skc">${SK(3)}</li>`;return}
   renderDuty();
   const list=[...S.bul.values()].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(+b.at||0)-(+a.at||0));
-  $("bulList").innerHTML=list.length?list.map(b=>`<li><div class="pages" data-bid="${esc(b.id)}"><div class="ld">${esc(t("pdfLoading"))}</div></div><div class="row"><div class="grow"><div class="t">${esc(b.date?t("bulName")(b.date):b.file)}</div>${b.file?`<div class="d">${esc(b.file)}</div>`:""}</div><div class="acts"><a class="btn" href="${driveUrl(b.fileId)}" target="_blank" rel="noopener">${esc(t("open"))}</a>${admin?`<button class="iconbtn${pendingBul===b.id?" danger":""}" data-del="${esc(b.id)}">${esc(pendingBul===b.id?t("sure"):t("del"))}</button>`:""}</div></div></li>`).join(""):`<li class="empty">${esc(t("noBul"))}</li>`;
+  $("bulList").innerHTML=list.length?list.map(b=>`<li><div class="pages" data-bid="${esc(b.id)}"><div class="ld">${esc(t("pdfLoading"))}</div></div><div class="row"><div class="grow"><div class="t">${esc(b.date?t("bulName")(b.date):b.file)}</div>${b.file?`<div class="d">${esc(b.file)}</div>`:""}</div><div class="acts"><a class="btn" href="${pubUrl(b.path)}" target="_blank" rel="noopener">${esc(t("open"))}</a>${admin?`<button class="iconbtn${pendingBul===b.id?" danger":""}" data-del="${esc(b.id)}">${esc(pendingBul===b.id?t("sure"):t("del"))}</button>`:""}</div></div></li>`).join(""):`<li class="empty">${esc(t("noBul"))}</li>`;
   document.querySelectorAll(".pages[data-bid]").forEach(showFile);
 }
-function fileToB64(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(f)})}
 $("bulForm").onsubmit=async e=>{
   e.preventDefault();const f=$("bulFile").files[0];if(!f||!admin)return;
   if(f.size>20*1024*1024){$("bulMsg").textContent=t("tooBig");return}
   $("bulBtn").disabled=true;$("bulMsg").textContent=t("uploading");
   try{
-    const data=await fileToB64(f);
-    const j=await api("upload",{date:$("bulDate").value||localDate(),name:f.name,type:f.type||"application/pdf",data});
+    const fd=new FormData();fd.append("action","upload");fd.append("date",$("bulDate").value||localDate());fd.append("file",f,f.name);
+    const j=await edge(fd);
     S.bul.set(j.bulletin.id,j.bulletin);
     $("bulFile").value="";$("bulDate").value=localDate();$("bulMsg").textContent=t("done");renderBul();
   }catch(err){$("bulMsg").textContent=t("saveErr")+err.message}
@@ -246,9 +289,9 @@ function getPdfLib(){
   return pdfLib;
 }
 async function buildPreview(id,width){
-  const j=await api("file",{id});
-  const bin=atob(j.data),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  if(/^image\//.test(j.type)){const img=new Image();img.alt="";img.src=URL.createObjectURL(new Blob([bytes],{type:j.type}));return[img]}
+  const b=S.bul.get(id);if(!b)throw new Error("gone");
+  if(/^image\//.test(b.type)){const img=new Image();img.alt="";img.decoding="async";img.src=pubUrl(b.path);await img.decode().catch(()=>{});return[img]}
+  const bytes=new Uint8Array(await (await fetch(pubUrl(b.path))).arrayBuffer());
   const P=await getPdfLib();
   const doc=await P.getDocument({data:bytes}).promise;
   const out=[],dpr=Math.min(window.devicePixelRatio||1,2);
@@ -269,13 +312,14 @@ function showFile(box){
 function render(){if(tab==="att")renderAtt();else if(tab==="stu")renderStu();else if(tab==="sta")renderSta();else renderBul()}
 
 /* ---------- start ---------- */
+if(/^\d+$/.test(DEPT))setName(`열방 ${DEPT}부`);
 applyLang();applyRole();
 if(!API){status(t("noApi"),true)}
 else{
-  status(t("loading"));
+  render();
   (async()=>{
     if(PW){try{const j=await api("login");admin=!!j.admin}catch(e){admin=false}
-      if(!admin){PW="";try{localStorage.removeItem("adminPw")}catch(e){}}}
+      if(!admin){PW="";try{localStorage.removeItem(PWKEY)}catch(e){}}}
     applyRole();if(admin)go("att");
     await load();fillDutyForm();
   })();

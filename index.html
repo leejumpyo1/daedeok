@@ -48,7 +48,7 @@ nav button[aria-selected=true]{opacity:1;border-color:var(--gold)}
   <div class="wrap">
     <div class="top">
       <div>
-        <h1 data-i="title">열방 1부</h1>
+        <h1 id="h1t" data-i="title">열방</h1>
         <div class="sub" data-i="subtitle">출석 · 통계 · 주보</div>
       </div>
       <div class="hdr-r">
@@ -67,7 +67,8 @@ nav button[aria-selected=true]{opacity:1;border-color:var(--gold)}
     </nav>
   </div>
 </header>
-<div class="wrap"><div id="status" data-i="loading">불러오는 중…</div></div>
+<div id="topbar" class="on"></div>
+<div class="wrap"><div id="status" hidden></div></div>
 
 <style>
 section[hidden]{display:none}
@@ -144,6 +145,13 @@ h2{font-size:19px;margin:28px 0 12px}
   </form>
   <input type="search" id="stuSearch" data-ph="search" placeholder="검색">
   <ul class="list" id="stuList"></ul>
+  <form class="dform" id="pwChange" style="margin-top:28px">
+    <h3 data-i="pwcTitle">관리자 비밀번호 바꾸기</h3>
+    <input type="password" id="npw1" autocomplete="new-password" data-ph="npw" placeholder="새 비밀번호 (6자 이상)">
+    <input type="password" id="npw2" autocomplete="new-password" data-ph="npw2" placeholder="새 비밀번호 확인">
+    <button class="btn" data-i="save">저장</button>
+    <div id="pwcMsg" style="font-size:14px;color:var(--mute)"></div>
+  </form>
   <p style="font-size:13px;color:var(--mute)" data-i="stuHint">‘쉼’으로 바꾸면 출석 화면에서 숨겨지고 기록은 그대로 남습니다.</p>
 </section>
 
@@ -222,7 +230,8 @@ input{width:100%}input[type=file]{width:auto;max-width:100%}.bar label.f{flex:1 
 .duty{background:var(--redbg);color:#fff;border-radius:16px;padding:12px 14px;margin:8px 0 16px}
 .duty .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
 .duty h2{margin:0;font-size:16px;color:#fff}
-.duty .when{font-size:13px;opacity:.85;white-space:nowrap}
+.duty .when{font-size:12px;opacity:.85;text-align:right}
+.duty h2{white-space:nowrap}
 .duty dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
 .duty dl div{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 8px;text-align:center}
 .duty dt{font-size:12px;opacity:.85}
@@ -365,7 +374,20 @@ label.f input,label.f select{color:var(--ink)}
 #status.err{color:#f04452}
 .gsel{background:light-dark(#f2f4f6,#2a2a31)!important;border:0!important}
 </style>
-<script src="config.js?v=1797825031"></script>
-<script src="app.js?v=1797825031"></script>
+<style>
+#topbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;overflow:hidden;opacity:0;transition:opacity .2s}
+#topbar.on{opacity:1}
+#topbar::before{content:"";position:absolute;inset:0;width:40%;background:var(--red);border-radius:2px;animation:tb 1.1s ease-in-out infinite}
+@keyframes tb{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.sk{display:block;height:44px;border-radius:12px;background:linear-gradient(90deg,light-dark(#eef0f3,#23232a) 25%,light-dark(#f7f8fa,#2c2c34) 50%,light-dark(#eef0f3,#23232a) 75%);background-size:300% 100%;animation:shim 1.2s linear infinite}
+.skc{display:grid!important;gap:8px;background:var(--card);border-radius:20px;padding:12px;list-style:none}
+.skc .sk:first-child{height:22px;width:45%}
+.skw{display:grid;gap:8px}.skw>.sk{height:20px;width:40%;background:rgba(255,255,255,.25);animation:none}
+.sk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.sk3 .sk{height:46px;background:rgba(255,255,255,.16);animation:none}
+.bars .sk{height:22px}
+@keyframes shim{0%{background-position:100% 0}100%{background-position:-100% 0}}
+</style>
+<script src="config.js?v=1797999953"></script>
+<script src="app.js?v=1797999953"></script>
 </body>
 </html>
