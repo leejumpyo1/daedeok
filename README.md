@@ -13,14 +13,14 @@
 
 ## 권한
 - 누구나: 그 부서의 주보, 이번 주일 섬김(기도·성경봉독·헌금)
-- 관리자(부서 비밀번호): 출석, 명단·학생 정보, 통계, 주보 올리기, 섬김 정하기
-- 비밀번호는 ‘명단’ 탭 맨 아래에서 바꿀 수 있습니다.
+- 관리자(부서 비밀번호, 숫자 4자리 — 15분에 10번 틀리면 잠시 잠김): 출석, 명단·학생 정보, 통계, 주보 올리기, 섬김 정하기
+- 비밀번호(4자리)는 ‘명단’ 탭 맨 아래에서 바꿀 수 있습니다.
 
 ## 새 부서 추가 (예: 4부)
 Supabase SQL 편집기에서:
 ```sql
 insert into ch_departments(id, name, pw_hash, langs)
-values ('4', '열방 4부', extensions.crypt('처음-비밀번호', extensions.gen_salt('bf')), array['ko','en']);
+values ('4', '열방 4부', extensions.crypt('1234', extensions.gen_salt('bf')), array['ko','en']);
 ```
 그다음 `?d=4` 주소를 쓰면 됩니다.
 

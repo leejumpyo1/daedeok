@@ -147,8 +147,8 @@ h2{font-size:19px;margin:28px 0 12px}
   <ul class="list" id="stuList"></ul>
   <form class="dform" id="pwChange" style="margin-top:28px">
     <h3 data-i="pwcTitle">관리자 비밀번호 바꾸기</h3>
-    <input type="password" id="npw1" autocomplete="new-password" data-ph="npw" placeholder="새 비밀번호 (6자 이상)">
-    <input type="password" id="npw2" autocomplete="new-password" data-ph="npw2" placeholder="새 비밀번호 확인">
+    <input type="password" id="npw1" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" data-ph="npw" placeholder="새 비밀번호 (숫자 4자리)">
+    <input type="password" id="npw2" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="new-password" data-ph="npw2" placeholder="새 비밀번호 확인">
     <button class="btn" data-i="save">저장</button>
     <div id="pwcMsg" style="font-size:14px;color:var(--mute)"></div>
   </form>
@@ -281,14 +281,26 @@ input{width:100%}input[type=file]{width:auto;max-width:100%}.bar label.f{flex:1 
 .dlg form{background:var(--card);border-radius:18px;padding:20px;width:min(100%,360px);display:grid;gap:12px}
 .dlg h3{margin:0;font-size:20px}
 .dlg .acts2{display:flex;gap:10px;justify-content:flex-end}
-#pwMsg{color:var(--red);font-size:14px;min-height:1em}
+#pwMsg{color:#f04452;font-size:14px;min-height:1.2em;text-align:center}
+.pin{position:relative;display:grid;grid-template-columns:repeat(4,56px);gap:12px;justify-content:center;margin:6px 0 2px;cursor:text}
+.pin input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;caret-color:transparent;color:transparent;background:none;z-index:1}
+.pin span{height:64px;border-radius:14px;background:light-dark(#f2f4f6,#2a2a31);display:grid;place-items:center;font-size:30px;font-weight:700;color:var(--ink);border:2px solid transparent;transition:border-color .15s}
+.pin span.f::after{content:"*";transform:translateY(4px)}
+.pin span.cur{border-color:var(--red)}
+.pin.bad{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#pwDlg h3{text-align:center}
+#pwForm .acts2{justify-content:center}
 </style>
 <div class="dlg" id="pwDlg" hidden>
   <form id="pwForm">
     <h3 data-i="pwTitle">관리자 로그인</h3>
-    <input type="password" id="pwInput" autocomplete="current-password" data-ph="pwPh" placeholder="비밀번호" required>
+    <label class="pin" id="pinBox">
+      <input type="tel" id="pwInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN">
+      <span></span><span></span><span></span><span></span>
+    </label>
     <div id="pwMsg"></div>
-    <div class="acts2"><button type="button" class="btn ghost" id="pwCancel" data-i="pwCancel">취소</button><button class="btn" data-i="pwOk">들어가기</button></div>
+    <div class="acts2"><button type="button" class="btn ghost" id="pwCancel" data-i="pwCancel">취소</button></div>
   </form>
 </div>
 
@@ -387,7 +399,7 @@ label.f input,label.f select{color:var(--ink)}
 .bars .sk{height:22px}
 @keyframes shim{0%{background-position:100% 0}100%{background-position:-100% 0}}
 </style>
-<script src="config.js?v=1798006508"></script>
-<script src="app.js?v=1798006508"></script>
+<script src="config.js?v=1798006986"></script>
+<script src="app.js?v=1798006986"></script>
 </body>
 </html>
