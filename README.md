@@ -2,7 +2,8 @@
 
 교회 열방 1부·2부·3부 출석 체크 앱 (한국어 / 中文). 한 사이트를 모든 부서가 함께 씁니다.
 
-- **주소**: `https://leejumpyo1.github.io/daedeok/?d=1` (1부), `?d=2` (2부), `?d=3` (3부)
+- **주소**: `?d=1` (1부, 한국어·中文), `?d=2` (2부, 한국어·English), `?d=3` (3부, 한국어·English)
+- 부서별 두 번째 언어는 departments.langs 에서 정합니다 (예: `{ko,en}`, `{ko,zh}`).
 - **화면**: GitHub Pages 정적 페이지 (`index.html`, `app.js`, `config.js`)
 - **데이터**: Supabase 프로젝트 `daedeok` (서울 리전)
   - 테이블: departments, students, meetings, attendance, duties, bulletins
