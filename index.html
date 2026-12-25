@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+{const d=(new URLSearchParams(location.search).get("d")||"1").replace(/[^0-9]/g,"")||"1";
+ const m=document.createElement("link");m.rel="manifest";m.href="manifest-"+(["1","2","3"].includes(d)?d:"1")+".json";document.head.appendChild(m);
+ const t=document.createElement("meta");t.name="apple-mobile-web-app-title";t.content="열방 "+d+"부";document.head.appendChild(t);}
+</script>
 <title>열방 1부</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%233182f6%22/%3E%3Cpath d=%22M28 52l15 15 30-34%22 stroke=%22white%22 stroke-width=%2212%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -399,7 +409,20 @@ label.f input,label.f select{color:var(--ink)}
 .bars .sk{height:22px}
 @keyframes shim{0%{background-position:100% 0}100%{background-position:-100% 0}}
 </style>
-<script src="config.js?v=1798006986"></script>
-<script src="app.js?v=1798006986"></script>
+<style>
+#inst{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;background:var(--card);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.15);padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto}
+#inst img{width:40px;height:40px;border-radius:10px;flex:none}
+#inst .tx{flex:1;font-size:14px;line-height:1.35}#inst .tx b{display:block;font-size:15px}
+#inst .tx span{color:var(--mute)}
+#inst .x{border:0;background:none;color:var(--mute);font-size:22px;min-width:36px;min-height:36px}
+</style>
+<div id="inst" hidden>
+  <img src="icons/icon-192.png" alt="">
+  <div class="tx"><b id="instT">앱으로 설치</b><span id="instS">홈 화면에서 바로 열 수 있어요</span></div>
+  <button class="btn small" id="instBtn">설치</button>
+  <button class="x" id="instX" aria-label="닫기">×</button>
+</div>
+<script src="config.js?v=1798169880"></script>
+<script src="app.js?v=1798169880"></script>
 </body>
 </html>
